@@ -9,7 +9,7 @@ description = "A small, colorful console debug logger that reports the real call
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
-authors = [{ name = "Pato", email = "patricio.moya@krankikom.de" }]
+authors = [{ name = "Pato", email = "patodev@gmail.com" }]
 keywords = ["debug", "logging", "console", "ansi", "colors", "terminal"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -24,9 +24,8 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-# TODO: set these once the repo is pushed
-# Homepage = "https://github.com/<you>/debugoutput"
-# Issues = "https://github.com/<you>/debugoutput/issues"
+Homepage = "https://github.com/patriciomg/debugoutput"
+Issues = "https://github.com/patriciomg/debugoutput/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -25,7 +25,7 @@ pip install debugoutput
 Or, for local development:
 
 ```bash
-git clone <your-repo-url> debugoutput
+git clone https://github.com/patriciomg/debugoutput.git debugoutput
 cd debugoutput
 pip install -e .
 ```

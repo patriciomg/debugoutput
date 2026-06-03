@@ -85,9 +85,6 @@ class DebugOutput:
         if kwargs:
             self.data("kwargs %s" % kwargs)
 
-    def set_theme(self, theme="dark"):
-        self.theme = theme
-
     def colored_text(
         self, font=Colors.FONT_NOT_BOLD, message_color=Colors.WHITE, message=None
     ):
@@ -219,10 +216,6 @@ class DebugOutput:
         if message_color is None:
             message_color = Colors.WHITE
 
-        if isinstance(message, str) and message.lower() == "help":
-            self.help()
-            return
-
         self._update_context()
 
         if show_type:
@@ -305,11 +298,6 @@ class DebugOutput:
             self.line_number = frame.f_lineno
         finally:
             del frame  # avoid a reference cycle through the local frame
-
-    def get_method_name(self):
-        if len(self.method_name) > self.tag_width - 2:
-            return "%s..." % self.method_name[:self.tag_width - 5]
-        return self.method_name.rjust(self.tag_width)
 
     def get_method_and_filename(self):
         tag = (

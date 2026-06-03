@@ -58,13 +58,26 @@ class TestDebugOutput(unittest.TestCase):
         result = self.capture(d.info, "silent_test")
         self.assertEqual(result, "")
 
-    def test_help_command(self):
-        """Test that the help command prints help text."""
+    def test_help_method(self):
+        """help() prints the help text (only via the explicit method now)."""
         d = DebugOutput(silent=False, tag_width=80)
 
-        result = self.capture(d.info, "help")
+        result = self.capture(d.help)
         self.assertIn("Create an instance", result)
         self.assertIn("DebugOutput", result)
+
+    def test_help_string_is_logged_not_intercepted(self):
+        """Logging the literal word 'help' must log it, not run the help screen."""
+        d = DebugOutput(silent=False, tag_width=80)
+
+        out = io.StringIO()
+        with redirect_stdout(out):
+            d.info("help")
+        result = strip_ansi(out.getvalue())
+
+        self.assertIn("help", result)
+        self.assertNotIn("Create an instance", result)        # help screen NOT triggered
+        self.assertIn("test_help_string_is_logged_not_intercepted", result)
 
     def test_cross_module_context(self):
         """Test that context is correctly detected from another module."""
